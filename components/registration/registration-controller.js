@@ -504,7 +504,7 @@ trackerCapture.controller('RegistrationController',
         }, 200);
     };
 
-    var notifyRegistrtaionCompletion = function (destination, teiId) {
+    var notifyRegistrationCompletion = function (destination, teiId) {
         if ($scope.registrationMode === 'ENROLLMENT') {
             broadcastTeiEnrolled();
         }
@@ -575,7 +575,7 @@ trackerCapture.controller('RegistrationController',
                         EnrollmentService.update($scope.selectedEnrollment);
                         selection.load();
                         if($scope.returnUrl) {
-                            $location.path(atob(returnUrl));
+                            $location.path(atob($scope.returnUrl));
                         } else {
                             $location.path('/').search({program: $scope.selectedProgram.id}); 
                         }
@@ -611,10 +611,10 @@ trackerCapture.controller('RegistrationController',
                                     var dhis2Events = EventUtils.autoGenerateEvents($scope.apiFormattedTei.trackedEntityInstance, $scope.selectedProgram, $scope.selectedOrgUnit, enrollment, availableEvent, selectedCategoryOptions);
                                     if (dhis2Events.events.length > 0) {
                                         DHIS2EventFactory.create(dhis2Events).then(function () {
-                                            notifyRegistrtaionCompletion(destination, $scope.apiFormattedTei.trackedEntityInstance);
+                                            notifyRegistrationCompletion(destination, $scope.apiFormattedTei.trackedEntityInstance);
                                         });
                                     } else {
-                                        notifyRegistrtaionCompletion(destination, $scope.apiFormattedTei.trackedEntityInstance);
+                                        notifyRegistrationCompletion(destination, $scope.apiFormattedTei.trackedEntityInstance);
                                     }
                                 }
                                 else {
@@ -627,7 +627,7 @@ trackerCapture.controller('RegistrationController',
                         });
                     }
                     else {
-                        notifyRegistrtaionCompletion(destination, $scope.apiFormattedTei.trackedEntityInstance);
+                        notifyRegistrationCompletion(destination, $scope.apiFormattedTei.trackedEntityInstance);
                         $scope.model.savingRegistration = false;
                     }
                 }
